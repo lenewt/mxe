@@ -28,4 +28,8 @@ define $(PKG)_BUILD
         --disable-readline \
         CFLAGS="-Os -DSQLITE_THREADSAFE=1 -DSQLITE_ENABLE_COLUMN_METADATA"
     $(MAKE) -C '$(1)' -j 1 install
+    # autosetup installs the DLL into lib/; dependents (e.g. qsqlite.dll) import
+    # libsqlite3.dll, so it must be in bin/ with the other DLLs
+    $(if $(BUILD_SHARED), \
+        mv -f '$(PREFIX)/$(TARGET)/lib/libsqlite3.dll' '$(PREFIX)/$(TARGET)/bin/')
 endef
